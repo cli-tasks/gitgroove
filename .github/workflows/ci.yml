@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # This repo depends on the codetune crates via a sibling path
+      # dependency (../codetune). Check them out side by side.
+      - uses: actions/checkout@v4
+        with:
+          path: app
+      - uses: actions/checkout@v4
+        with:
+          repository: muisdev/codetune
+          path: codetune
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+        working-directory: app
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+        working-directory: app
+      - run: cargo test --workspace --locked
+        working-directory: app

@@ -1,0 +1,9 @@
+/target
+**/*.rs.bk
+node_modules/
+web/dist/
+/output/
+/out/
+/out2/
+.DS_Store
+*.log

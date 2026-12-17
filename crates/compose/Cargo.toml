@@ -1,0 +1,16 @@
+[package]
+name = "gitgroove-compose"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Compone eventos musicales en WAV/MIDI y timeline JSON."
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+hound = { workspace = true }
+midly = { workspace = true }
+gitgroove-scan = { path = "../scan" }
+gitgroove-map = { path = "../map" }

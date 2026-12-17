@@ -1,0 +1,25 @@
+[package]
+name = "gitgroove-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "CLI de GitGroove: historial de git → música."
+
+[[bin]]
+name = "gitgroove"
+path = "src/main.rs"
+
+[dependencies]
+gitgroove-scan = { path = "../scan" }
+gitgroove-map = { path = "../map" }
+gitgroove-compose = { path = "../compose" }
+clap = { workspace = true }
+anyhow = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+assert_cmd = { workspace = true }
+predicates = { workspace = true }
+tempfile = { workspace = true }
+git2 = { workspace = true }
