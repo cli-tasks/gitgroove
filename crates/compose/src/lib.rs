@@ -97,12 +97,12 @@ pub fn render_wav(music: &[MusicEvent]) -> Vec<i16> {
                 .commit_hash
                 .bytes()
                 .fold(0u32, |a, b| a.wrapping_add(b as u32));
-            for i in start..end {
+            for (n, sample) in buf[start..end].iter_mut().enumerate() {
                 seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
                 let noise = ((seed >> 16) as f32 / 32768.0) - 1.0;
-                let t = (i - start) as f32 / SR as f32;
+                let t = n as f32 / SR as f32;
                 let env = (-t * 8.0).exp();
-                buf[i] += noise * env * 0.3 * (m.velocity as f32 / 127.0);
+                *sample += noise * env * 0.3 * (m.velocity as f32 / 127.0);
             }
             continue;
         }
@@ -111,8 +111,8 @@ pub fn render_wav(music: &[MusicEvent]) -> Vec<i16> {
         let dur = m.dur_beats * sec_per_beat + 0.15;
         let end = ((start as f64 + dur * SR as f64) as usize).min(n);
         let vel = m.velocity as f32 / 127.0;
-        for i in start..end {
-            let t = (i - start) as f32 / SR as f32;
+        for (n, sample) in buf[start..end].iter_mut().enumerate() {
+            let t = n as f32 / SR as f32;
             let env = envelope(t, dur as f32);
             // timbre según instrumento
             let wave = match m.instrument {
@@ -143,7 +143,7 @@ pub fn render_wav(music: &[MusicEvent]) -> Vec<i16> {
                 }
                 _ => (2.0 * std::f32::consts::PI * freq * t).sin(),
             };
-            buf[i] += wave * env * vel * 0.4;
+            *sample += wave * env * vel * 0.4;
         }
     }
 

@@ -25,7 +25,7 @@ fn make_repo(dir: &Path) {
         .unwrap();
     // tag
     let head = repo.head().unwrap().peel_to_commit().unwrap();
-    repo.tag("v0.1.0", &head.as_object(), &sig, "release", false)
+    repo.tag("v0.1.0", head.as_object(), &sig, "release", false)
         .unwrap();
 }
 
