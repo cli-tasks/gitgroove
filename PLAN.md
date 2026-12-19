@@ -8,7 +8,7 @@
 
 GitGroove convierte el **historial de git** en una pieza musical: cada commit es un evento rítmico/melódico, el tamaño del diff define la dinámica, el autor define el timbre, y los tags marcan "estribillos". Determinista, offline, sobre repos locales (sin API de GitHub). La banda sonora de cómo se construyó un proyecto.
 
-## 2. Estado actual (2026-12-12)
+## 2. Estado actual (2026-12-19, verificado)
 
 | Componente | Estado |
 |---|---|
@@ -18,7 +18,7 @@ GitGroove convierte el **historial de git** en una pieza musical: cada commit es
 | `gitgroove-map` (8 instrumentos, release→acorde, merge→drum) | ✅ Completo |
 | `gitgroove-compose` (WAV síntesis propia + MIDI + timeline JSON) | ✅ Completo |
 | CLI `sonify/timeline/authors` | ✅ Completo |
-| Tests (14 pasando, incl. determinismo WAV) | ✅ Completo |
+| Tests (18 pasando, incl. determinismo WAV) | ✅ Completo |
 | README.md | ✅ Completo |
 | Poster SVG | ⏳ Fase 2 |
 | Web (timeline interactiva) | ⏳ Fase 3 |
@@ -88,7 +88,8 @@ Crates: `scan`, `map`, `compose`, `cli`, `server`. Reutiliza `codetune-synth`/`c
 - [ ] **T014** Virtualización para ≥ 5 000 commits sin jank
 
 ### 📋 Fase 4 — Polish
-- [ ] **T015** README, docs, Docker opcional
+- [x] **T015** README, docs
+- [ ] Docker opcional (no implementado)
 
 ## 8. Stack
 
@@ -131,10 +132,10 @@ gitgroove/
 
 ## 11. Definition of Done (v0.1.0)
 
-- [ ] `gitgroove sonify` sobre codetune produce WAV reproducible (hash idéntico)
+- [x] `gitgroove sonify` sobre codetune produce WAV reproducible (hash idéntico)
 - [ ] Timeline web navegable con ≥ 5 000 commits sin jank
 - [ ] Póster SVG legible a 300 DPI en A3
-- [ ] `cargo test` ≥ 6 tests (incluye repo fixture temporal)
+- [x] `cargo test` ≥ 6 tests (incluye repo fixture temporal)
 
 ## 12. Riesgos
 
